@@ -1,0 +1,8 @@
+FixTrack Windows Stable V2
+
+Perbaikan:
+- Mengubah dependency path dari 1.9.0 menjadi 1.9.1.
+- Menyesuaikan pin bawaan flutter_test pada Flutter SDK terbaru.
+- Menaikkan versi aplikasi menjadi 1.0.2+3.
+
+Jalankan RUN_FIXTRACK_WINDOWS.bat dari root project.

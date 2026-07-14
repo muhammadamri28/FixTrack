@@ -1,0 +1,33 @@
+name: fixtrack_flutter_crud
+publish_to: 'none'
+description: Aplikasi pencatatan dan pemantauan laporan perbaikan berbasis Flutter dan SQLite.
+version: 1.0.2+3
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: 1.0.8
+  provider: 6.1.2
+  sqflite: 2.3.3+1
+  path: 1.9.1
+  path_provider: 2.1.4
+  intl: 0.19.0
+  image_picker: 1.1.2
+
+# Dikunci ke implementasi Android stabil agar tidak menarik AndroidX terbaru
+# yang membutuhkan AGP lebih tinggi dan agar build lebih konsisten di Windows.
+dependency_overrides:
+  image_picker_android: 0.8.12+25
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

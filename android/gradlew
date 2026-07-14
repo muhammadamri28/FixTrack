@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+set -e
+GRADLE_VERSION=8.11.1
+CACHE_DIR="${HOME}/.gradle/wrapper/dists/fixtrack-gradle-${GRADLE_VERSION}"
+ZIP_FILE="${CACHE_DIR}/gradle.zip"
+GRADLE_HOME="${CACHE_DIR}/gradle-${GRADLE_VERSION}"
+if [ ! -x "${GRADLE_HOME}/bin/gradle" ]; then
+  mkdir -p "${CACHE_DIR}"
+  if command -v curl >/dev/null 2>&1; then
+    curl -L "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o "${ZIP_FILE}"
+  elif command -v wget >/dev/null 2>&1; then
+    wget "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -O "${ZIP_FILE}"
+  else
+    echo "curl atau wget diperlukan untuk mengunduh Gradle." >&2
+    exit 1
+  fi
+  unzip -q "${ZIP_FILE}" -d "${CACHE_DIR}"
+fi
+exec "${GRADLE_HOME}/bin/gradle" "$@"
